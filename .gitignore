@@ -1,0 +1,14 @@
+# build artifacts
+dist/
+__pycache__/
+*.pyc
+
+# logs / dumps
+*.log
+*.twrp
+*.b64
+
+# local originals (proprietary binaries must not be committed)
+originals/
+orig_libs/
+*.so

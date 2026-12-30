@@ -1,0 +1,6 @@
+id=tab4_codec_fix
+name=Tab4 CODA7542 Hardware Codec Fix
+version=v1.0
+versionCode=1
+author=redd-create
+description=Fixes Marvell CODA7542 hardware H.264 decode on SM-T230 (degaswifi) LineageOS 14.1: ION_PHYS ABI in libmvmem, SELinux uio0/sysfs for mediacodec, /dev/uio0 access, ACodec software-renderer path for OMX.MARVELL decoders.

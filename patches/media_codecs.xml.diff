@@ -1,0 +1,21 @@
+--- a/system/etc/media_codecs.xml
++++ b/system/etc/media_codecs.xml
+@@ -20,18 +20,12 @@
+             <Type name="video/mjpeg" />
+             <Quirk name="requires-allocate-on-output-ports" />
+         </MediaCodec>
+-        <MediaCodec name="OMX.MARVELL.VIDEO.MPEG4ASPDECODER" type="video/mp4v-es" />
+         <MediaCodec name="OMX.google.mpeg4.decoder">
+             <Type name="video/mp4v-es" />
+         </MediaCodec>
+-        <MediaCodec name="OMX.MARVELL.VIDEO.H263DECODER" type="video/3gpp" />
+         <MediaCodec name="OMX.google.h263.decoder">
+             <Type name="video/3gpp" />
+         </MediaCodec>
+-        <MediaCodec name="OMX.MARVELL.VIDEO.H264DECODER" type="video/avc" />
+-        <MediaCodec name="OMX.MARVELL.VIDEO.WMVDECODER">
+-            <Type name="video/wmv3" />
+-        </MediaCodec>
+         <MediaCodec name="OMX.SEC.wmv7.dec" type="video/x-ms-wmv7">
+             <Quirk name="decoder-ignores-streamcorrupt-error" />
+         </MediaCodec>

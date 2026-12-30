@@ -1,0 +1,13 @@
+--- a/media/libstagefright/ACodec.cpp
++++ b/media/libstagefright/ACodec.cpp
+@@ -2024,7 +2024,9 @@
+     if (video) {
+         // determine need for software renderer
+         bool usingSwRenderer = false;
+-        if (haveNativeWindow && mComponentName.startsWith("OMX.google.")) {
++        if (haveNativeWindow && (mComponentName.startsWith("OMX.google.")
++                || mComponentName.startsWith("OMX.ffmpeg.")
++                || mComponentName.startsWith("OMX.MARVELL."))) {
+             usingSwRenderer = true;
+             haveNativeWindow = false;
+         }

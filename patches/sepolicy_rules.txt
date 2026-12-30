@@ -1,0 +1,33 @@
+# SELinux rules needed for the Marvell CODA7542 OMX blob
+
+`mediacodec` (domain `u:r:mediacodec:s0`) must be allowed to:
+
+- open/read/write/ioctl `/dev/uio0` (`uio_device`), used by `libcoda7542.so`
+- read the UIO map sysfs files `/sys/class/uio/uio0/maps/map{0,1,2}/{addr,size}`
+  (`sysfs` file), used to get VPU register/firmware/SRAM addresses
+
+## Magisk `magiskpolicy` statement syntax
+
+```
+allow mediacodec uio_device chr_file { read write open ioctl getattr }
+allow mediacodec sysfs file { read open getattr }
+```
+
+## AOSP/LineageOS `.te` syntax (for ROM integration)
+
+In `system/sepolicy/mediacodec.te`:
+
+```
+allow mediacodec uio_device:chr_file { read write open ioctl getattr };
+allow mediacodec sysfs:file { read open getattr };
+```
+
+## Device node permissions
+
+`/dev/uio0` is created by ueventd as `media:system 0660`, while `mediacodec`
+runs as uid 1046 / gid 1006, groups 1005 1026 1031. Either:
+
+- add `system` to the `mediacodec` service groups in `init.rc`, or
+- add a ueventd rule for `/dev/uio0` (`chmod 0666` or `chown media system` with
+  matching group), or
+- `chmod 0666 /dev/uio0` at boot (what this Magisk module does).
